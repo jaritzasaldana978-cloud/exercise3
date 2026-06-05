@@ -1,10 +1,15 @@
 pipeline {
-    agent any
+    agent {
+        docker {
+            image 'alpine'
+        }
+    }
 
     stages {
-        stage('Main Branch') {
+        stage('Run') {
             steps {
                 sh 'echo this is the main branch'
+                sh 'sleep 120'
             }
         }
     }
